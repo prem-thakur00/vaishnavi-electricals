@@ -716,7 +716,225 @@
           ></div
         ></section
       ></main
-    ><footer
+    ><!--
+  ═══════════════════════════════════════════════════════════════════
+  PREM THAKUR · DEVELOPER SIGNATURE (standalone snippet)
+  Kahan paste karna hai:  index.html me  </body>  se THEEK PEHLE.
+  (Vaishnavi Electricals site me: footer + phoneDock ke baad, </body> se pehle.)
+
+  Kya hai: gem icon → "DESIGNED & DEVELOPED BY / PREM THAKUR" masked reveal
+  → blue gradient line → metallic sheen → 6 diamond sparks → resting EQ bars.
+  Footer viewport me aate hi EK BAAR chalega; hover/tap pe sirf sheen replay.
+  No libraries. Self-contained. Reduced-motion + no-bg-clip fallback included.
+  Classes "ptx-" prefix me hain — site ke existing styles se clash nahi honge.
+  ═══════════════════════════════════════════════════════════════════
+-->
+<style>
+  .ptx-sig * { margin: 0; padding: 0; box-sizing: border-box; }
+  .ptx-sig {
+    position: relative;
+    margin: 34px auto 26px;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 24px 36px 20px;
+    border: 1px solid rgb(226 232 240);
+    border-radius: 20px;
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    box-shadow: 0 10px 30px rgb(15 23 42 / 0.06);
+    font-family: inherit;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .ptx-sig.ptx-play { animation: ptx-card 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+  @keyframes ptx-card { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  .ptx-gem { width: 18px; height: 18px; opacity: 0; transform: scale(0.4) rotate(-90deg); }
+  .ptx-sig.ptx-play .ptx-gem { animation: ptx-gem 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) 0.05s both; }
+  @keyframes ptx-gem { from { opacity: 0; transform: scale(0.4) rotate(-90deg); } to { opacity: 1; transform: scale(1) rotate(0deg); } }
+
+  .ptx-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.32em; text-transform: uppercase; color: #64748b; opacity: 0; }
+  .ptx-sig.ptx-play .ptx-eyebrow { animation: ptx-fade 0.5s ease 0.35s both; }
+  @keyframes ptx-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .ptx-namewrap { position: relative; overflow: hidden; }
+  .ptx-name {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.26em;
+    margin-right: -0.26em;
+    text-transform: uppercase;
+    color: #0f172a;
+    transform: translateY(115%);
+  }
+  .ptx-sig.ptx-play .ptx-name { animation: ptx-rise 1s cubic-bezier(0.19, 0.7, 0.22, 1) 0.5s both; }
+  @keyframes ptx-rise { from { transform: translateY(115%); letter-spacing: 0.42em; } to { transform: translateY(0%); letter-spacing: 0.26em; } }
+
+  .ptx-shine-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.26em;
+    margin-right: -0.26em;
+    text-transform: uppercase;
+    color: transparent;
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .ptx-shine-layer {
+      background: linear-gradient(110deg, rgb(143 182 232 / 0) 40%, #8fb6e8 50%, rgb(143 182 232 / 0) 60%);
+      background-size: 250% 100%;
+      background-position: -40% 0;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+    .ptx-sig.ptx-play .ptx-shine-layer { animation: ptx-shine 1.3s ease-in-out 1.55s 1 both; }
+    .ptx-sig.ptx-shine .ptx-shine-layer { animation: ptx-shine 0.9s ease 1 both; }
+  }
+  @keyframes ptx-shine {
+    0% { opacity: 0; background-position: -40% 0; }
+    18% { opacity: 0.95; }
+    82% { opacity: 0.95; }
+    100% { opacity: 0; background-position: 140% 0; }
+  }
+
+  .ptx-line {
+    width: 220px;
+    max-width: 70vw;
+    height: 1px;
+    margin-top: 4px;
+    background: linear-gradient(90deg, rgb(96 165 250 / 0), #60a5fa 25%, #2563eb 50%, #60a5fa 75%, rgb(96 165 250 / 0));
+    transform: scaleX(0);
+  }
+  .ptx-sig.ptx-play .ptx-line { animation: ptx-line 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.85s both; }
+  @keyframes ptx-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .ptx-eq { display: flex; align-items: flex-end; gap: 3px; height: 12px; margin-top: 9px; }
+  .ptx-eq i { width: 2px; height: 100%; background: #cbd5e1; border-radius: 1px; transform: scaleY(0.3); transform-origin: bottom; }
+  .ptx-sig.ptx-play .ptx-eq i { animation: ptx-eq 1.9s cubic-bezier(0.45, 0, 0.55, 1) both; }
+  .ptx-sig.ptx-play .ptx-eq i:nth-child(1) { animation-delay: 0.95s; }
+  .ptx-sig.ptx-play .ptx-eq i:nth-child(2) { animation-delay: 1.05s; }
+  .ptx-sig.ptx-play .ptx-eq i:nth-child(3) { animation-delay: 1.15s; }
+  .ptx-sig.ptx-play .ptx-eq i:nth-child(4) { animation-delay: 1.25s; }
+  .ptx-sig.ptx-play .ptx-eq i:nth-child(5) { animation-delay: 1.35s; }
+  @keyframes ptx-eq {
+    0%, 100% { transform: scaleY(0.3); background: #cbd5e1; }
+    35% { transform: scaleY(1); background: #60a5fa; }
+    70% { transform: scaleY(0.5); }
+  }
+
+  .ptx-spark {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border: 1px solid #93c5fd;
+    background: rgb(219 234 254 / 0.45);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ptx-spark:nth-of-type(1) { top: 8px; left: 14%; --ptx-x: -12px; --ptx-y: -8px; }
+  .ptx-spark:nth-of-type(2) { top: 14px; right: 12%; --ptx-x: 12px; --ptx-y: -10px; }
+  .ptx-spark:nth-of-type(3) { top: 46%; left: -6px; --ptx-x: -12px; --ptx-y: 8px; }
+  .ptx-spark:nth-of-type(4) { top: 52%; right: -6px; --ptx-x: 12px; --ptx-y: 6px; }
+  .ptx-spark:nth-of-type(5) { bottom: 10px; left: 22%; --ptx-x: -10px; --ptx-y: 10px; }
+  .ptx-spark:nth-of-type(6) { bottom: 16px; right: 24%; --ptx-x: 10px; --ptx-y: 10px; }
+  .ptx-sig.ptx-play .ptx-spark { animation: ptx-spark 1.05s cubic-bezier(0.3, 0.6, 0.3, 1) both; }
+  .ptx-sig.ptx-play .ptx-spark:nth-of-type(1) { animation-delay: 0.55s; }
+  .ptx-sig.ptx-play .ptx-spark:nth-of-type(2) { animation-delay: 0.62s; }
+  .ptx-sig.ptx-play .ptx-spark:nth-of-type(3) { animation-delay: 0.7s; }
+  .ptx-sig.ptx-play .ptx-spark:nth-of-type(4) { animation-delay: 0.78s; }
+  .ptx-sig.ptx-play .ptx-spark:nth-of-type(5) { animation-delay: 0.86s; }
+  .ptx-sig.ptx-play .ptx-spark:nth-of-type(6) { animation-delay: 0.94s; }
+  @keyframes ptx-spark {
+    0% { opacity: 0; transform: rotate(45deg) scale(0) translate(0, 0); }
+    25% { opacity: 0.85; transform: rotate(45deg) scale(1) translate(0, 0); }
+    100% { opacity: 0; transform: rotate(45deg) scale(1) translate(var(--ptx-x, 8px), var(--ptx-y, 8px)); }
+  }
+
+  .ptx-contact { margin-top: 12px; font-size: 12px; color: #64748b; }
+  .ptx-contact a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    white-space: nowrap;
+    font-weight: 700;
+    color: #334155;
+    text-decoration: underline;
+    text-decoration-color: rgb(148 163 184 / 0.5);
+    text-underline-offset: 3px;
+  }
+  .ptx-contact a:hover { color: #2563eb; }
+  @media (max-width: 639px) {
+    .ptx-sig { padding: 20px 22px 16px; max-width: calc(100% - 32px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ptx-sig, .ptx-sig.ptx-play { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .ptx-gem, .ptx-eyebrow, .ptx-name, .ptx-line { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .ptx-name { letter-spacing: 0.26em !important; }
+    .ptx-eq i { transform: scaleY(0.6) !important; animation: none !important; }
+    .ptx-spark, .ptx-shine-layer { display: none !important; }
+  }
+</style>
+
+<section class="ptx-sig" id="ptx-sig" aria-label="Developer signature">
+  <span class="ptx-spark" aria-hidden="true"></span><span class="ptx-spark" aria-hidden="true"></span>
+  <span class="ptx-spark" aria-hidden="true"></span><span class="ptx-spark" aria-hidden="true"></span>
+  <span class="ptx-spark" aria-hidden="true"></span><span class="ptx-spark" aria-hidden="true"></span>
+  <svg class="ptx-gem" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <rect x="5.6" y="5.6" width="12.8" height="12.8" transform="rotate(45 12 12)" fill="none" stroke="#1e293b" stroke-width="1.3"></rect>
+    <rect x="9.4" y="9.4" width="5.2" height="5.2" transform="rotate(45 12 12)" fill="#2563eb"></rect>
+  </svg>
+  <p class="ptx-eyebrow">Designed &amp; developed by</p>
+  <div class="ptx-namewrap">
+    <span class="ptx-name">Prem Thakur</span>
+    <span class="ptx-shine-layer" aria-hidden="true">Prem Thakur</span>
+  </div>
+  <div class="ptx-line" aria-hidden="true"></div>
+  <div class="ptx-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="ptx-contact"><a href="https://www.instagram.com/prem_x_thakur/" target="_blank" rel="noopener noreferrer">DM @prem_x_thakur</a></p>
+</section>
+
+<script>
+  (function () {
+    var el = document.getElementById("ptx-sig");
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.classList.add("ptx-play");
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          el.classList.add("ptx-play");
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.45 });
+    io.observe(el);
+    var replay = function () {
+      if (!el.classList.contains("ptx-play")) return;
+      el.classList.remove("ptx-shine");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          el.classList.add("ptx-shine");
+        });
+      });
+    };
+    el.addEventListener("mouseenter", replay);
+    el.addEventListener("click", replay);
+  })();
+</script>
+<footer
       ><a
         href="https://www.facebook.com/people/Vyankatesh-Workvlog/61597459831761/"
         target="_blank"
